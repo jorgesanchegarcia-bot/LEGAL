@@ -20,3 +20,16 @@ python3 piezas03.py && node piezas.js 4 build/solo03_contraportada.html solo03/c
 python3 escenas.py && node piezas.js 4 build/escena_1_plano.html e1p.png build/escena_2_exterior.html e2.png build/escena_3_interior.html e3.png
 python3 perspectiva.py e1p.png e1.jpg 6000 4000 0.09
 ```
+
+## Imprenta
+
+En `imprenta/` van los dos archivos para la imprenta, uno por cara del pliego:
+
+* `JSG carpeta 03 ANVERSO cara exterior imprenta.pdf`: contraportada, lomo y portada, y debajo de la contraportada la solapa del bolsillo. La solapa va impresa girada 180 grados porque se dobla hacia dentro por el pliegue y así queda derecha.
+* `JSG carpeta 03 REVERSO cara interior imprenta.pdf`: el interior. Solo lleva las bandas suaves del interior izquierdo; el resto va en blanco a propósito.
+
+Medidas: pliego abierto de 445 x 422 mm (dos tapas de 220 x 310 mm, lomo de 5 mm y solapa de 112 mm), sangrado de 3 mm en los bordes exteriores y página de 475 x 452 mm con marcas de corte. Las líneas discontinuas de los márgenes marcan los pliegues. Texto vectorial con las fuentes incrustadas y logo a más de 650 ppp.
+
+El corte, el hendido, las pestañas de pegado, la forma del bolsillo y las ranuras de la tarjeta los pone el troquel de la imprenta. El PDF va en RGB: la imprenta lo pasa a CMYK y conviene pedir prueba de color. El plateado sale gris si no se imprime con estampación metalizada.
+
+Para rehacerlo, con lo de `fuente/` junto a `generar.py`: `python3 imprenta03.py && mkdir -p imprenta && node imprenta.js imprenta`.
