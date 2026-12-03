@@ -1,5 +1,7 @@
 # Piezas sueltas de la propuesta 03 para las escenas: contraportada, interior sin bolsillo y bolsillo con fondo transparente.
 src = open("generar.py", encoding="utf-8").read()
+from rotulo03 import parchear
+src = parchear(src)   # rotulo JSG nuevo
 exec(src.split("FONTS = \"\"")[0])
 exec("FONTS = \"\"" + src.split("FONTS = \"\"")[1].split("html = f")[0])
 d = [x for x in D if x["num"] == 3][0]

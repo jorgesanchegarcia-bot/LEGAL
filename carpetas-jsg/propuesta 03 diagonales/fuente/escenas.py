@@ -5,7 +5,7 @@ EW = round(445 * K)                                # pliego abierto 1157
 TW, TH = round(85 * K), round(55 * K)              # tarjeta 221 x 143
 
 BASE = """<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
-@font-face{font-family:'Josefin';font-weight:700;src:url('fonts/josefin-sans-latin-700-normal.woff2') format('woff2')}@font-face{font-family:'Josefin';font-weight:300;src:url('fonts/josefin-sans-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'Josefin';font-weight:700;src:url('fonts/josefin-sans-latin-700-normal.woff2') format('woff2')}@font-face{font-family:'Josefin';font-weight:300;src:url('fonts/josefin-sans-latin-300-normal.woff2') format('woff2')}@font-face{font-family:'Cormorant';font-weight:600;src:url('fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2')}@font-face{font-family:'Montserrat';font-weight:500;src:url('fonts/montserrat-latin-500-normal.woff2') format('woff2')}
 html,body{margin:0;padding:0;background:#000}
 .escena{position:relative;width:1500px;height:1000px;overflow:hidden;
   background:radial-gradient(ellipse 95% 85% at 32% 28%,#F4F2EE 0%,#E5E1DA 50%,#C9C3BA 100%)}
@@ -89,14 +89,16 @@ e2 = (objeto(150, 95, -3.5, EW, PH, sombra(EW, PH, 0, 16, 24, 28, .40) + cuerpo(
 
 # ---------------------------------------------------------------- 3 interior abierto con documentos metidos en el bolsillo
 def mm(v): return round(v * K, 1)
+from rotulo03 import ROTULO
+exec(ROTULO)   # rotulo_jsg
 def hoja(dx, dy, r):
     lineas = "".join(f'<div class="abs" style="left:{mm(16)}px;top:{mm(46+k*7.5)}px;width:{mm(160 if k % 5 != 4 else 98)}px;'
                      f'height:{mm(1.0)}px;background:#E2E6E9"></div>' for k in range(12))
     return (f'<div class="abs" style="left:{mm(225+dx)}px;top:{mm(dy)}px;width:{mm(196)}px;height:{mm(188)}px;'
             f'transform:rotate({r}deg);background:#FCFCFA;box-shadow:0 0 2px rgba(0,0,0,.22),0 1px 6px rgba(0,0,0,.08)">'
             f'<img src="logo_s.png" class="abs" style="left:{mm(170)}px;top:{mm(9)}px;width:{mm(18)}px">'
-            f'<div class="abs" style="left:{mm(16)}px;top:{mm(15)}px;font:700 {mm(5)}px Josefin,Arial;color:#1A6783;letter-spacing:.05em">JSG'
-            f'<span style="font-weight:300;font-size:.5em;letter-spacing:.38em;color:#0E4B62"> &nbsp;ABOGADOS</span></div>'
+            f'<div class="abs" style="left:{mm(16)}px;top:{mm(11)}px;transform-origin:0 0;transform:scale({K * 25.4 / 96:.5f})">'
+            f'{rotulo_jsg(0, 0, "Cormorant", 600, 10, 16.8, "h" + str(dx), 1.8)[0]}</div>'
             f'<div class="abs" style="left:{mm(16)}px;top:{mm(33)}px;width:{mm(70)}px;height:{mm(1.6)}px;background:#AFC3CC"></div>'
             f'{lineas}</div>')
 hojas = hoja(14, 132, -1.4) + hoja(9, 124, 0.9)

@@ -1,6 +1,8 @@
 # Pliego plano de imprenta de la propuesta 03 Diagonales: ANVERSO (cara exterior) y REVERSO (cara interior).
 # Unidades mm. Pliego abierto 445 x 422: contraportada 220 + lomo 5 + portada 220; solapa del bolsillo 112 bajo la contraportada.
 src = open("generar.py", encoding="utf-8").read()
+from rotulo03 import parchear
+src = parchear(src)   # rotulo JSG nuevo en la portada
 # 1) los SVG dejan dibujar fuera de su caja para que el arte llegue al sangrado
 src = src.replace('style="position:absolute;left:0;top:0;width:{W}mm;height:{H}mm;{extra}"',
                   'style="position:absolute;left:0;top:0;width:{W}mm;height:{H}mm;overflow:visible;{extra}"')
@@ -87,7 +89,28 @@ reverso = (caja_panel(0, 0, W, H, S, S, 0, S, d["inl"][0], d["inl"][1]) +
            rotulo(O + 3, O + SH + S + 3.5, "REVERSO · CARA INTERIOR", 120, "left", 2.6) +
            rotulo(O + 12, PH_ - 4.2, NOTA, SW - 20, "left", 1.7))
 
-for nombre_, cuerpo in {"anverso": anverso, "reverso": reverso}.items():
+# Tapas sueltas, para la imprenta que monta el arte sobre su propia plantilla: 220 x 310 con sangrado de 3 mm en los cuatro lados.
+TW_, TH_ = W + 2 * O, H + 2 * O
+def marcas_tapa():
+    L = []
+    for X, Y in ((0, 0), (W, 0), (0, H), (W, H)):
+        X, Y = O + X, O + Y
+        hx = -1 if X == O else 1
+        vy = -1 if Y == O else 1
+        L.append(f'<line x1="{X + hx*(S+2)}" y1="{Y}" x2="{X + hx*(S+10)}" y2="{Y}" stroke="#000" stroke-width="0.1"/>')
+        L.append(f'<line x1="{X}" y1="{Y + vy*(S+2)}" x2="{X}" y2="{Y + vy*(S+10)}" stroke="#000" stroke-width="0.1"/>')
+    return (f'<svg viewBox="0 0 {TW_} {TH_}" style="position:absolute;left:0;top:0;width:{TW_}mm;height:{TH_}mm" '
+            f'xmlns="http://www.w3.org/2000/svg">{"".join(L)}</svg>')
+NOTA_T = "JSG ABOGADOS · CARPETA A4 · PROPUESTA 03 DIAGONALES · 220 x 310 mm · SANGRADO 3 mm"
+portada_s = (caja_panel(0, 0, W, H, S, S, S, S, d["front"][0], d["front"][1]) + marcas_tapa() +
+             rotulo(O + W / 2, 5, "PORTADA · PARTE DELANTERA DE LA CARPETA", 160, size=2.4) +
+             rotulo(O + 12, TH_ - 4.2, NOTA_T, W - 20, "left", 1.7))
+contra_s = (caja_panel(0, 0, W, H, S, S, S, S, d["back"][0], d["back"][1]) + marcas_tapa() +
+            rotulo(O + W / 2, 5, "CONTRAPORTADA · PARTE TRASERA DE LA CARPETA", 160, size=2.4) +
+            rotulo(O + 12, TH_ - 4.2, NOTA_T, W - 20, "left", 1.7))
+
+for nombre_, (cuerpo, PW_, PH_) in {"anverso": (anverso, PW_, PH_), "reverso": (reverso, PW_, PH_),
+                                    "portada": (portada_s, TW_, TH_), "contraportada": (contra_s, TW_, TH_)}.items():
     html = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>JSG carpeta 03 {nombre_}</title>
 <style>{FONTS}
 @page {{ size: {PW_}mm {PH_}mm; margin: 0 }}

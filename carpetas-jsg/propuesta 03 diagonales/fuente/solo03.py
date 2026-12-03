@@ -1,6 +1,8 @@
 # Genera solo la propuesta 03 Diagonales a tamaño real (mm 1:1): portada, exterior abierto e interior abierto.
 import sys
 src = open("generar.py", encoding="utf-8").read()
+from rotulo03 import parchear
+src = parchear(src)   # rotulo JSG nuevo en la portada
 exec(src.split("FONTS = \"\"")[0])
 d = [x for x in D if x["num"] == 3][0]
 FONTS = ""

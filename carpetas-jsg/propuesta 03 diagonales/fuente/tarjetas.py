@@ -1,5 +1,7 @@
 # Tarjeta de visita 85 x 55 mm a juego con la propuesta 03 Diagonales: frente y dorso.
 src = open("generar.py", encoding="utf-8").read()
+from rotulo03 import parchear
+src = parchear(src)   # trae rotulo_jsg, el rotulo JSG de la portada
 exec(src.split("FONTS = \"\"")[0])
 exec("FONTS = \"\"" + src.split("FONTS = \"\"")[1].split("html = f")[0])
 TW, TH = 85, 55
@@ -19,8 +21,7 @@ def tsvg(body):
             f'xmlns="http://www.w3.org/2000/svg">{body}</svg>')
 frente = ("background:#F5F7F8",
           tsvg(franjas(62)) + logo(14.5, 27.5, 18) +
-          txt(27.5, 15.5, "JSG", 5.6, AZ, "J", 700, w=40) +
-          txt(27.8, 22.6, "ABOGADOS", 2.6, AZO, "J", 300, w=40, ls=0.36) +
+          rotulo_jsg(27.5, 12.5, "Cormorant", 600, 10.7, 18, "t", 2.0)[0] +
           txt(27.8, 31.5, TEL, 2.1, TINTA, "M", 400, w=46) +
           txt(27.8, 35.6, MAIL, 1.85, TINTA, "M", 400, w=46) +
           txt(27.8, 39.7, WEB, 1.85, TINTA, "M", 400, w=46))

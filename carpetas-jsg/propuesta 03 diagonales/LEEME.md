@@ -27,9 +27,14 @@ En `imprenta/` van los dos archivos para la imprenta, uno por cara del pliego:
 
 * `JSG carpeta 03 ANVERSO cara exterior imprenta.pdf`: contraportada, lomo y portada, y debajo de la contraportada la solapa del bolsillo. La solapa va impresa girada 180 grados porque se dobla hacia dentro por el pliegue y así queda derecha.
 * `JSG carpeta 03 REVERSO cara interior imprenta.pdf`: el interior. Solo lleva las bandas suaves del interior izquierdo; el resto va en blanco a propósito.
+* `JSG carpeta 03 PORTADA delante imprenta.pdf` y `JSG carpeta 03 CONTRAPORTADA detras imprenta.pdf`: cada tapa suelta, de 220 x 310 mm con 3 mm de sangrado en los cuatro lados y marcas de corte. Sirven a la imprenta que monta el arte sobre su propia plantilla de troquel; si no, el pliego de arriba es el archivo que manda.
 
 Medidas: pliego abierto de 445 x 422 mm (dos tapas de 220 x 310 mm, lomo de 5 mm y solapa de 112 mm), sangrado de 3 mm en los bordes exteriores y página de 475 x 452 mm con marcas de corte. Las líneas discontinuas de los márgenes marcan los pliegues. Texto vectorial con las fuentes incrustadas y logo a más de 650 ppp.
 
 El corte, el hendido, las pestañas de pegado, la forma del bolsillo y las ranuras de la tarjeta los pone el troquel de la imprenta. El PDF va en RGB: la imprenta lo pasa a CMYK y conviene pedir prueba de color. El plateado sale gris si no se imprime con estampación metalizada.
 
 Para rehacerlo, con lo de `fuente/` junto a `generar.py`: `python3 imprenta03.py && mkdir -p imprenta && node imprenta.js imprenta`.
+
+## Rótulo JSG
+
+Desde el 03/12/2026 el «JSG» de la portada va en Cormorant Garamond SemiBold con degradado azul, una sombra plateada fina, un filete plateado con rombo azul y «ABOGADOS» en Montserrat justificado al mismo ancho. Es vectorial. Lo define `fuente/rotulo03.py`, que lo aplica a la portada, a la tarjeta y al folio de los montajes sin tocar `generar.py`, de modo que el catálogo de las 10 propuestas sigue como se entregó.
