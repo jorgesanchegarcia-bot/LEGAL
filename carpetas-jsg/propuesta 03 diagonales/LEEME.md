@@ -38,3 +38,9 @@ Para rehacerlo, con lo de `fuente/` junto a `generar.py`: `python3 imprenta03.py
 ## Rótulo JSG
 
 Desde el 03/12/2026 el «JSG» de la portada va en Cormorant Garamond SemiBold con degradado azul, una sombra plateada fina, un filete plateado con rombo azul y «ABOGADOS» en Montserrat justificado al mismo ancho. Es vectorial. Lo define `fuente/rotulo03.py`, que lo aplica a la portada, a la tarjeta y al folio de los montajes sin tocar `generar.py`, de modo que el catálogo de las 10 propuestas sigue como se entregó.
+
+## Montaje en resolución máxima
+
+`Montaje realista 1 portada y contraportada MAXIMA 12000x8000.jpg`: el mismo montaje 1 a 12000 x 8000 px (96 megapíxeles, JPEG de calidad 98 sin submuestreo de color, 300 ppp). No es una ampliación del de 6000 px: se regenera la escena entera con las tapas a 4992 x 7032 px, la tarjeta a 2576 px, el sello a 1984 px y un grano de papel propio, así que el detalle es real. Pesa unos 23 MB; para web o redes basta el de 6000 px.
+
+Para rehacerlo, junto a `generar.py`: `python3 piezas03.py && node piezas.js 6 build/solo03_portada.html solo03_hd/portada.png build/solo03_contraportada.html solo03_hd/contraportada.png`, copiar `tarjeta_frente.png` y `tarjeta_dorso.png` a `solo03_hd/`, generar un grano `build/ruido_hd.png` de 2048 px, apuntar `escena_1_plano.html` a `solo03_hd/` y `ruido_hd.png`, y después `node piezas_hd.js 8 build/escena_1_plano_hd.html e1p.png && python3 perspectiva_hd.py e1p.png e1_max.jpg 12000 8000 0.09`.
