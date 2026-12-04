@@ -1,0 +1,28 @@
+- paragraph [ref=e2]:
+  - text: vLex Global Websites
+  - link "US" [ref=e3] [cursor=pointer]:
+    - /url: https://vlex.com
+  - text: "-"
+  - link "UK" [ref=e4] [cursor=pointer]:
+    - /url: https://vlex.co.uk
+  - text: "-"
+  - link "Canada" [ref=e5] [cursor=pointer]:
+    - /url: https://ca.vlex.com
+  - text: "-"
+  - link "Spain" [ref=e6] [cursor=pointer]:
+    - /url: https://vlex.es
+  - text: "-"
+  - link "Mexico" [ref=e7] [cursor=pointer]:
+    - /url: https://vlex.com.mx
+  - text: "-"
+  - link "Brazil" [ref=e8] [cursor=pointer]:
+    - /url: https://vlex.com.br
+  - text: "-"
+  - link "Colombia" [ref=e9] [cursor=pointer]:
+    - /url: https://vlex.com.co
+  - text: "-"
+  - link "Chile" [ref=e10] [cursor=pointer]:
+    - /url: https://vlex.cl
+  - text: "-"
+  - link "LatAm" [ref=e11] [cursor=pointer]:
+    - /url: https://latam.vlex.com
